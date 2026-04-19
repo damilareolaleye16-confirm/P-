@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praise - My Amazing Best Friend</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b9d;
+            --secondary: #c44569;
+            --accent: #f8b500;
+            --dark: #2d132c;
+            --light: #fff0f5;
+            --gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 107, 157, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.3s ease;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 107, 157, 0.4);
+            animation: float 15s infinite ease-in-out;
+            bottom: -100px;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 2rem;
+            background: radial-gradient(ellipse at center, rgba(255,107,157,0.15) 0%, transparent 70%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50px;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: slideDown 1s ease-out, glow 2s ease-in-out infinite alternate;
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(255, 107, 157, 0.5); }
+            to { box-shadow: 0 0 40px rgba(255, 107, 157, 0.8), 0 0 60px rgba(255, 107, 157, 0.4); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideUp 1.2s ease-out, shimmer 3s infinite;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .hero-subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            color: var(--primary);
+            margin-bottom: 2rem;
+            animation: fadeIn 2s ease-out 0.5s both;
+        }
+
+        .hero-description {
+            max-width: 600px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            animation: fadeIn 2s ease-out 1s both;
+            margin-bottom: 3rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: scrollDot 2s infinite;
+        }
+
+        @keyframes scrollDot {
+            0%, 100% { top: 8px; opacity: 1; }
+            50% { top: 30px; opacity: 0; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Photo Gallery Section */
+        .gallery-section {
+            padding: 5rem 0;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--gold), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .gallery-container {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 2rem 0;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .gallery-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery-track {
+            display: flex;
+            gap: 2rem;
+            padding: 0 2rem;
+            width: max-content;
+            animation: scrollGallery 30s linear infinite;
+        }
+
+        .gallery-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollGallery {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .photo-card {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.4);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 1.5rem 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover .photo-overlay {
+            transform: translateY(0);
+        }
+
+        .photo-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .video-container {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 107, 157, 0.2);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s ease;
+        }
+
+        .video-container:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+            border-radius: 30px;
+        }
+
+        .video-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            transform: rotate(-3deg);
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border: 3px solid var(--primary);
+            border-radius: 35px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Message Section */
+        .message-section {
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(255,107,157,0.1) 0%, transparent 70%);
+        }
+
+        .message-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 15rem;
+            color: rgba(255, 107, 157, 0.1);
+            line-height: 1;
+        }
+
+        .message-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .message-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Floating Photo Grid */
+        .floating-grid {
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid-item {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 3/4;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .grid-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .grid-item:nth-child(odd) {
+            transform: translateY(50px) rotate(-2deg);
+        }
+
+        .grid-item:nth-child(even) {
+            transform: translateY(50px) rotate(2deg);
+        }
+
+        .grid-item.visible:nth-child(odd) {
+            transform: rotate(-2deg);
+        }
+
+        .grid-item.visible:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .grid-item:hover {
+            transform: rotate(0deg) scale(1.05) !important;
+            z-index: 10;
+            box-shadow: 0 20px 50px rgba(255, 107, 157, 0.3);
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .grid-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-hearts {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .footer-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-card {
+                width: 250px;
+                height: 350px;
+            }
+
+            .stats {
+                justify-content: center;
+            }
+
+            body {
+                cursor: auto;
+            }
+
+            .cursor, .cursor-follower {
+                display: none;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: #1a1a2e;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary);
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-text">Loading Praise...</div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">My Amazing Best Friend To Be 🤓</div>
+        <h1>Praise</h1>
+        <p class="hero-subtitle">The Girl Who Lights Up Every Room</p>
+        <p class="hero-description">
+            A 100L Cyber Security student at LAUTECH, a brilliant mind with a heart of gold. 
+            Jovial, beautiful, and absolutely amazing in every way. This is a little corner of the internet 
+            dedicated to celebrating you.
+        </p>
+        <div class="scroll-indicator" onclick="document.getElementById('gallery').scrollIntoView({behavior: 'smooth'})">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <h2 class="section-title">Photo Gallery</h2>
+        <p class="section-subtitle">Swipe or scroll to see more of her beautiful moments</p>
+        <div class="gallery-container">
+            <div class="gallery-track" id="galleryTrack">
+                <div class="photo-card">
+                    <img src="praise1.jpg" alt="Praise - Beautiful Smile">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">That Beautiful Smile</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="praise2.jpg" alt="Praise - Glowing">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Simply Glowing</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="praise3.jpg" alt="Praise - Gorgeous">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Absolutely Gorgeous</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="praise4.jpg" alt="Praise - Stunning">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Stunning Beauty</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="praise5.jpg" alt="Praise - Amazing">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Pure Amazingness</p>
+                    </div>
+                </div>
+                <!-- Duplicate for infinite scroll -->
+                <div class="photo-card">
+                    <img src="praise1.jpg" alt="Praise - Beautiful Smile">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">That Beautiful Smile</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="praise2.jpg" alt="Praise - Glowing">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Simply Glowing</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="praise3.jpg" alt="Praise - Gorgeous">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Absolutely Gorgeous</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="praise4.jpg" alt="Praise - Stunning">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Stunning Beauty</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="praise5.jpg" alt="Praise - Amazing">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Pure Amazingness</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <h2 class="section-title">Her Vibes</h2>
+        <p class="section-subtitle">Watch her light up the screen</p>
+        <div class="video-container">
+            <div class="video-badge">VIDEO</div>
+            <video controls loop poster="praise4.jpg">
+                <source src="praise_video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="praise5.jpg" alt="Praise">
+            </div>
+            <div class="about-content">
+                <h2>The Girl Behind The Smile</h2>
+                <p>
+                    Meet <span class="highlight">Praise</span>, a 100-Level Cyber Security student at 
+                    <span class="highlight">Ladoke Akintola University of Technology (LAUTECH)</span>. 
+                    She's not just beautiful on the outside—her intelligence, kindness, and jovial spirit 
+                    make her absolutely irresistible.
+                </p>
+                <p>
+                    Whether she's cracking jokes that leave everyone in stitches, or diving deep into 
+                    her cybersecurity studies with that fierce determination, Praise embodies the perfect 
+                    blend of <span class="highlight">beauty and brains</span>.
+                </p>
+                <p>
+                    Her smile? It could power a city. Her laugh? The most contagious sound you'll ever hear. 
+                    And her heart? Bigger than the ocean. She's the kind of friend everyone wishes they had, 
+                    and I'm lucky enough to call her my best friend.
+                </p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Beautiful</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Amazing</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Special</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message Section -->
+    <section class="message-section">
+        <h2 class="section-title">A Note For You</h2>
+        <div class="message-card">
+            <p class="message-text">
+                Dear Praise, <br><br>
+                In a world full of ordinary, you are my favorite kind of extraordinary. 
+                Your jovial spirit turns the darkest days into sunshine, your beauty leaves me 
+                speechless, and your kindness reminds me that angels do walk among us. 
+                You're not just good-looking—you're a masterpiece. Not just cute—you're 
+                absolutely captivating. Every moment with you is a treasure, every laugh 
+                shared is a memory I cherish. Keep shining, keep smiling, and never forget 
+                how truly amazing you are. The world is better because you're in it. 
+                And I? I'm just grateful to know you. <br><br>
+                Here's to more memories, more laughter, and more reasons to celebrate you! 
+            </p>
+            <p class="message-signature">— Your Best Friend</p>
+        </div>
+    </section>
+
+    <!-- Floating Photo Grid -->
+    <section class="floating-grid">
+        <h2 class="section-title">More Beautiful Moments</h2>
+        <p class="section-subtitle">Every angle, every moment, pure perfection</p>
+        <div class="photo-grid">
+            <div class="grid-item">
+                <img src="praise1.jpg" alt="Praise">
+            </div>
+            <div class="grid-item">
+                <img src="praise2.jpg" alt="Praise">
+            </div>
+            <div class="grid-item">
+                <img src="praise3.jpg" alt="Praise">
+            </div>
+            <div class="grid-item">
+                <img src="praise4.jpg" alt="Praise">
+            </div>
+            <div class="grid-item">
+                <img src="praise5.jpg" alt="Praise">
+            </div>
+            <div class="grid-item">
+                <img src="praise1.jpg" alt="Praise">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-hearts">💕 💖 💕</div>
+        <p class="footer-text">Made with endless admiration for Praise</p>
+        <p style="margin-top: 1rem; color: rgba(255,255,255,0.4); font-size: 0.9rem;">
+            © 2026 | Dedicated to the most amazing girl I know
+        </p>
+    </footer>
+
+    <script>
+        // Remove loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const cursorFollower = document.getElementById('cursorFollower');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX - 20 + 'px';
+                cursorFollower.style.top = e.clientY - 20 + 'px';
+            }, 100);
+        });
+
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform = 'scale(0.8)';
+            cursorFollower.style.transform = 'scale(0.8)';
+        });
+
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = 'scale(1)';
+            cursorFollower.style.transform = 'scale(1)';
+        });
+
+        // Floating Hearts
+        const heartsContainer = document.getElementById('heartsContainer');
+        const heartSymbols = ['💕', '💖', '💗', '💓', '💝', '💘', '💞'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 20000);
+        }
+
+        setInterval(createHeart, 1000);
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.grid-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero');
+            parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        // Gallery drag scroll
+        const galleryContainer = document.querySelector('.gallery-container');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        galleryContainer.addEventListener('mousedown', (e) => {
+            isDown = true;
+            galleryContainer.style.cursor = 'grabbing';
+            startX = e.pageX - galleryContainer.offsetLeft;
+            scrollLeft = galleryContainer.scrollLeft;
+        });
+
+        galleryContainer.addEventListener('mouseleave', () => {
+            isDown = false;
+            galleryContainer.style.cursor = 'grab';
+        });
+
+        galleryContainer.addEventListener('mouseup', () => {
+            isDown = false;
+            galleryContainer.style.cursor = 'grab';
+        });
+
+        galleryContainer.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - galleryContainer.offsetLeft;
+            const walk = (x - startX) * 2;
+            galleryContainer.scrollLeft = scrollLeft - walk;
+        });
+
+        // Smooth scroll for all internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add hover effect to photo cards
+        document.querySelectorAll('.photo-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.zIndex = '100';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.zIndex = '1';
+            });
+        });
+
+        // Typing effect for hero title (optional enhancement)
+        const heroTitle = document.querySelector('.hero h1');
+        const originalText = heroTitle.textContent;
+        heroTitle.textContent = '';
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < originalText.length) {
+                heroTitle.textContent += originalText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 200);
+            }
+        }
+
+        setTimeout(typeWriter, 500);
+    </script>
+</body>
+</html>
